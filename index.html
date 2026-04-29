@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forestry Farewell Invitation</title>
+    <style>
+        /* Centers everything on the screen with a dark background */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #111; 
+            margin: 0;
+        }
+
+        /* The main container holding both images */
+        .invitation-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Adjusts to look like a standard card */
+            aspect-ratio: 3 / 4; /* Keeps the proportions of your invitation */
+            overflow: hidden; 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+            border-radius: 8px;
+        }
+
+        /* The actual invitation page (forestry.jpg) */
+        .invitation-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* The top cover holding the ribbon image */
+        .cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff; /* White background to match your ribbon image */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 1.5s ease-in-out, transform 1.5s ease-in-out; 
+        }
+
+        /* The "Open" animation - fades out and scales up slightly to reveal the invite */
+        .cover.open {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none; /* Stops it from being clickable after opening */
+        }
+
+        /* The clickable ribbon image */
+        .ribbon-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .ribbon-image:hover {
+            transform: scale(1.03); /* Subtle zoom when hovering to show it's clickable */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-container">
+        
+        <img src="forestry.jpg" alt="Forestry Farewell Party Invitation" class="invitation-image">
+
+        <div class="cover" id="cover">
+            <img src="ribbon.jpg" alt="Click to cut the ribbon" class="ribbon-image" id="ribbonButton" title="Click to open!">
+        </div>
+
+    </div>
+
+    <audio id="openSound" src="01 Dude Orchestral Suite.mp3"></audio>
+
+    <script>
+        const ribbonButton = document.getElementById('ribbonButton');
+        const cover = document.getElementById('cover');
+        const openSound = document.getElementById('openSound');
+
+        ribbonButton.addEventListener('click', function() {
+            // Play your provided MP3
+            openSound.play();
+            
+            // Trigger the opening animation
+            cover.classList.add('open');
+            
+            // Optional: Remove the cover completely from the code after it fades out 
+            // so it doesn't block right-clicking/saving the invitation later
+            setTimeout(() => {
+                cover.style.display = 'none';
+            }, 1500); 
+        });
+    </script>
+
+</body>
+</html>
